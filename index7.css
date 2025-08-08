@@ -1,0 +1,19 @@
+.card:hover {
+    transform: scale(1.05);
+    transition: transform 0.3s ease;
+}
+.card-text:hover{
+    color: blue;
+    text-decoration: underline;
+}
+.navbar{
+    position: fixed;
+}
+.container{
+    max-width: 1200px;
+    margin: auto;
+    padding: 20px;
+}
+p{
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}

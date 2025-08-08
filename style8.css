@@ -1,0 +1,382 @@
+@charset "UTF-8";
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: #2c3e50;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  min-height: 100vh;
+  line-height: 1.6;
+}
+
+.navbar {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(10px);
+  padding: 1rem 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.navbar .nav-brand {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #3498db;
+}
+.navbar .nav-brand i {
+  font-size: 1.8rem;
+}
+.navbar .nav-menu {
+  display: flex;
+  gap: 0.5rem;
+}
+.navbar .nav-menu .nav-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  background: transparent;
+  color: #2c3e50;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  font-weight: 500;
+}
+.navbar .nav-menu .nav-btn:hover {
+  background: rgba(52, 152, 219, 0.1);
+  color: #3498db;
+}
+.navbar .nav-menu .nav-btn.active {
+  background: #3498db;
+  color: white;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+}
+
+.section {
+  display: none;
+  animation: fadeIn 0.5s ease-in-out;
+}
+.section.active {
+  display: block;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.cards-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.interactive-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+.interactive-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: left 0.5s;
+}
+.interactive-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+}
+.interactive-card:hover::before {
+  left: 100%;
+}
+.interactive-card:active {
+  transform: scale(0.98);
+}
+.interactive-card .card-header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.interactive-card .card-header i {
+  font-size: 2rem;
+  color: #3498db;
+}
+.interactive-card .card-header h2 {
+  color: #2c3e50;
+  font-size: 1.5rem;
+}
+.interactive-card p {
+  color: #666;
+  margin-bottom: 1.5rem;
+}
+.interactive-card .card-actions {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+.interactive-card .card-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 1rem;
+  border-top: 1px solid #eee;
+}
+.interactive-card .card-footer .likes {
+  font-weight: bold;
+}
+.interactive-card .card-footer .like-btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0.5rem 1rem;
+  background: #e74c3c;
+  color: white;
+  border-radius: 20px;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.interactive-card .card-footer .like-btn:hover {
+  background: rgb(213.698630137, 43.8356164384, 26.301369863);
+  transform: scale(1.05);
+}
+
+.btn {
+  border: none;
+  background: none;
+  cursor: pointer;
+  font-family: inherit;
+  padding: 0.75rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  text-decoration: none;
+  display: inline-block;
+}
+.btn.primary-btn {
+  background: #3498db;
+  color: white;
+}
+.btn.primary-btn:hover {
+  background: rgb(33.1380753138, 125.1882845188, 186.8619246862);
+  transform: translateY(-2px);
+}
+.btn.secondary-btn {
+  background: transparent;
+  color: #3498db;
+  border: 2px solid #3498db;
+}
+.btn.secondary-btn:hover {
+  background: #3498db;
+  color: white;
+}
+
+.interactive-form {
+  max-width: 600px;
+  margin: 2rem auto;
+  background: #ffffff;
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+.interactive-form .form-group {
+  margin-bottom: 2rem;
+  position: relative;
+}
+.interactive-form .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+  color: #2c3e50;
+}
+.interactive-form .form-group input, .interactive-form .form-group textarea {
+  width: 100%;
+  padding: 1rem;
+  border: 2px solid #e1e8ed;
+  border-radius: 12px;
+  font-size: 1rem;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  background: white;
+}
+.interactive-form .form-group input:focus, .interactive-form .form-group textarea:focus {
+  outline: none;
+  border-color: #3498db;
+  box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+}
+.interactive-form .form-group .focus-border {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #3498db;
+  transition: width 0.3s ease;
+}
+.interactive-form .form-group input:focus ~ .focus-border,
+.interactive-form .form-group textarea:focus ~ .focus-border {
+  width: 100%;
+}
+.interactive-form .form-group.valid input, .interactive-form .form-group.valid textarea {
+  border-color: #27ae60;
+  box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.1);
+}
+.interactive-form .form-group.invalid input, .interactive-form .form-group.invalid textarea {
+  border-color: #e74c3c;
+  box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+}
+.interactive-form .form-group.invalid::after {
+  content: "⚠️ Please check this field";
+  position: absolute;
+  bottom: -1.5rem;
+  left: 0;
+  font-size: 0.875rem;
+  color: #e74c3c;
+}
+.interactive-form .form-group.focused label {
+  color: #3498db;
+  transform: translateY(-2px);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.interactive-form .color-picker {
+  display: flex;
+  gap: 1rem;
+  margin-top: 0.5rem;
+}
+.interactive-form .color-picker input[type=radio] {
+  display: none;
+}
+.interactive-form .color-picker .color-option {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  border: 3px solid transparent;
+}
+.interactive-form .color-picker .color-option.red {
+  background: #e74c3c;
+}
+.interactive-form .color-picker .color-option.blue {
+  background: #3498db;
+}
+.interactive-form .color-picker .color-option.green {
+  background: #2ecc71;
+}
+.interactive-form .color-picker .color-option.purple {
+  background: #9b59b6;
+}
+.interactive-form .color-picker .color-option:hover {
+  transform: scale(1.1);
+}
+.interactive-form .color-picker input[type=radio]:checked + .color-option {
+  border-color: #2c3e50;
+  transform: scale(1.1);
+}
+
+.notification {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  padding: 1rem 2rem;
+  border-radius: 12px;
+  color: white;
+  font-weight: 500;
+  transform: translateX(100%);
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  z-index: 1001;
+}
+.notification.show {
+  transform: translateX(0);
+}
+.notification.success {
+  background: #27ae60;
+}
+.notification.error {
+  background: #e74c3c;
+}
+.notification.info {
+  background: #3498db;
+}
+
+@media (max-width: 768px) {
+  .navbar {
+    flex-direction: column;
+    gap: 1rem;
+    padding: 1rem;
+  }
+  .navbar .nav-menu {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .container {
+    padding: 1rem;
+  }
+  .cards-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@keyframes pulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.05);
+  }
+}
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+.interactive-card:hover .card-header i {
+  animation: pulse 1s infinite;
+}
+
+.loading {
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.btn:focus,
+.nav-btn:focus {
+  outline: 2px solid #3498db;
+  outline-offset: 2px;
+}
+
+/*# sourceMappingURL=style.css.map */

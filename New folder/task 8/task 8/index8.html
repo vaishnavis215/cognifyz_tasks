@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Sass Demo</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">
+            <i class="fas fa-palette"></i>
+            <span>Interactive Demo</span>
+        </div>
+        <div class="nav-menu">
+            <button class="nav-btn active" data-section="cards">Cards</button>
+            <button class="nav-btn" data-section="form">Form</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Cards Section -->
+        <section id="cards" class="section active">
+            <h1>Interactive Cards</h1>
+            <div class="cards-grid">
+                <div class="card interactive-card" data-card="1">
+                    <div class="card-header">
+                        <i class="fas fa-star"></i>
+                        <h2>Card 1</h2>
+                    </div>
+                    <p>Click to see magic! This card has interactive animations.</p>
+                    <div class="card-actions">
+                        <button class="btn primary-btn">Primary Action</button>
+                        <button class="btn secondary-btn">Secondary</button>
+                    </div>
+                    <div class="card-footer">
+                        <span class="likes">❤️ <span class="like-count">0</span></span>
+                        <button class="like-btn">Like</button>
+                    </div>
+                </div>
+
+                <div class="card interactive-card" data-card="2">
+                    <div class="card-header">
+                        <i class="fas fa-heart"></i>
+                        <h2>Card 2</h2>
+                    </div>
+                    <p>Hover over me for cool effects and animations!</p>
+                    <div class="card-actions">
+                        <button class="btn primary-btn">Explore</button>
+                        <button class="btn secondary-btn">Learn More</button>
+                    </div>
+                    <div class="card-footer">
+                        <span class="likes">❤️ <span class="like-count">0</span></span>
+                        <button class="like-btn">Like</button>
+                    </div>
+                </div>
+
+                <div class="card interactive-card" data-card="3">
+                    <div class="card-header">
+                        <i class="fas fa-rocket"></i>
+                        <h2>Card 3</h2>
+                    </div>
+                    <p>Try clicking different parts of this card!</p>
+                    <div class="card-actions">
+                        <button class="btn primary-btn">Launch</button>
+                        <button class="btn secondary-btn">Settings</button>
+                    </div>
+                    <div class="card-footer">
+                        <span class="likes">❤️ <span class="like-count">0</span></span>
+                        <button class="like-btn">Like</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Section -->
+        <section id="form" class="section">
+            <h1>Interactive Form</h1>
+            <form class="interactive-form">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required>
+                    <span class="focus-border"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" required>
+                    <span class="focus-border"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="4" required></textarea>
+                    <span class="focus-border"></span>
+                </div>
+                
+                <div class="form-group">
+                    <label>Favorite Color</label>
+                    <div class="color-picker">
+                        <input type="radio" id="red" name="color" value="red">
+                        <label for="red" class="color-option red"></label>
+                        <input type="radio" id="blue" name="color" value="blue">
+                        <label for="blue" class="color-option blue"></label>
+                        <input type="radio" id="green" name="color" value="green">
+                        <label for="green" class="color-option green"></label>
+                        <input type="radio" id="purple" name="color" value="purple">
+                        <label for="purple" class="color-option purple"></label>
+                    </div>
+                </div>
+                
+                <button type="submit" class="btn primary-btn">Submit Form</button>
+            </form>
+        </section>
+    </main>
+
+    <div class="notification" id="notification"></div>
+
+    <script src="script.js"></script>
+</body>
+</html>
